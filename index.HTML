@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ezie's Smash Hub | Badminton Gear & Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcome-screen" class="welcome-overlay">
+        <div class="welcome-card">
+            <span class="badge">PREMIUM COURT GEAR</span>
+            <h1>Ezie's Smash Hub</h1>
+            <p>Your ultimate destination for pro rackets, feather shuttlecocks, Badminton shoes, and badminton accessories.</p>
+            <button id="enter-btn" class="primary-btn">Welcome to Ezie's Smash Hub</button>
+        </div>
+    </div>
+
+    <!-- MAIN WEBSITE -->
+    <div id="main-site" class="hidden">
+
+        <!-- NAVIGATION HEADER -->
+        <header class="navbar">
+            <div class="logo" onclick="switchView('shop')">
+                🏸 Ezie's Smash Hub
+            </div>
+            <nav class="nav-links">
+                <button id="nav-shop" class="nav-btn active" onclick="switchView('shop')">Shop Gear</button>
+                <button id="nav-cart" class="nav-btn cart-tab-btn" onclick="switchView('cart')">
+                    🛒 Add to Cart (<span id="cart-count">0</span>)
+                </button>
+                <a href="#contact-section" class="nav-link" onclick="switchView('shop')">Contact</a>
+            </nav>
+        </header>
+
+        <!-- VIEW 1: SHOP CATALOG -->
+        <main id="shop-view" class="container">
+            <div class="section-header">
+                <h2>Badminton Equipment Catalog</h2>
+                <p>Select your gear and adjust quantities directly, or open the Add to Cart Area to review your order.</p>
+            </div>
+
+            <div id="product-grid" class="product-grid">
+                <!-- Products injected via script.js -->
+            </div>
+        </main>
+
+        <!-- VIEW 2: SEPARATE ADD TO CART & ORDERING AREA -->
+        <section id="cart-view" class="container hidden">
+            <div class="cart-page-header">
+                <div>
+                    <h2>Your Add to Cart & Order Area</h2>
+                    <p>Review your selected badminton gear, adjust quantities, or proceed to checkout.</p>
+                </div>
+                <button class="secondary-btn" onclick="switchView('shop')">← Back to Shop</button>
+            </div>
+
+            <div class="cart-workspace">
+                <div id="cart-items-container" class="cart-items-list">
+                    <!-- Cart items injected via script.js -->
+                </div>
+
+                <div class="order-summary-box">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Total Items:</span>
+                        <span id="summary-total-items">0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping Fee:</span>
+                        <span>₱120.00</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total-row">
+                        <span>Total Amount:</span>
+                        <span id="summary-total-price">₱0.00</span>
+                    </div>
+
+                    <form id="checkout-form" class="checkout-form">
+                        <h4>Customer Details</h4>
+                        <input type="text" id="cust-name" placeholder="Full Name" required>
+                        <input type="text" id="cust-address" placeholder="Delivery Address" required>
+                        <input type="tel" id="cust-phone" placeholder="Contact Number" required>
+                        <button type="submit" class="primary-btn full-width">Place Order Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT FOOTER -->
+        <footer id="contact-section" class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Ezie's Smash Hub</h3>
+                    <p>Equipping players from casual rallies to championship smashes.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>📧 Email: <a href="mailto:EzieSmash@gmail.com">EzieSmash@gmail.com</a></p>
+                    <p>📞 Phone: <a href="tel:09223346767">09223346767</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Ezie's Smash Hub. All rights reserved.
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast hidden">Item updated in cart!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
